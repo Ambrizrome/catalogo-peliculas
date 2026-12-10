@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, useId } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useGenresStore } from '@/stores/genres'
 import { SORT_OPTIONS } from '@/utils/constants'
@@ -11,6 +11,8 @@ const props = defineProps({
 
 const genre = defineModel('genre', { type: [Number, null], default: null })
 const sort = defineModel('sort', { type: String, default: '' })
+
+const ids = { genre: useId(), sort: useId() }
 
 const genresStore = useGenresStore()
 const { genres, loading: genresLoading } = storeToRefs(genresStore)
@@ -32,9 +34,9 @@ const sortValue = computed({
 <template>
   <div class="filters">
     <div class="filters__field">
-      <label for="filter-genre">Género</label>
+      <label :for="ids.genre">Género</label>
       <select
-        id="filter-genre"
+        :id="ids.genre"
         v-model="genre"
         class="filters__select"
         :disabled="genresLoading && !genres.length"
@@ -45,8 +47,8 @@ const sortValue = computed({
     </div>
 
     <div class="filters__field">
-      <label for="filter-sort">Ordenar por</label>
-      <select id="filter-sort" v-model="sortValue" class="filters__select">
+      <label :for="ids.sort">Ordenar por</label>
+      <select :id="ids.sort" v-model="sortValue" class="filters__select">
         <option v-for="opt in sortOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
       </select>
     </div>

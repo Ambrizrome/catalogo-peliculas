@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, useId } from 'vue'
 import { storeToRefs } from 'pinia'
 import { Bot, PlugZap, RotateCcw, ShieldCheck } from 'lucide-vue-next'
 import { useAiStore } from '@/stores/ai'
@@ -16,15 +16,16 @@ defineProps({
 })
 
 const ai = useAiStore()
+const headingId = useId()
 const { status } = storeToRefs(ai)
 
 onMounted(() => ai.checkStatus())
 </script>
 
 <template>
-  <section id="ai-assistant" class="assistant" aria-labelledby="ai-heading">
+  <section id="ai-assistant" class="assistant" :aria-labelledby="headingId">
     <header class="assistant__header">
-      <h2 id="ai-heading">Asistente IA</h2>
+      <h2 :id="headingId">Asistente IA</h2>
       <span class="assistant__badge">
         <ShieldCheck :size="14" aria-hidden="true" /> Sin spoilers
       </span>

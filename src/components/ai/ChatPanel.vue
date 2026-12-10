@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, useId } from 'vue'
 import { Send, Square, Trash2, MessageCircle } from 'lucide-vue-next'
 import ChatMessage from './ChatMessage.vue'
 import { useAiChat, MAX_QUESTION_LENGTH as MAX_LENGTH } from '@/composables/useAiChat'
@@ -11,6 +11,7 @@ const props = defineProps({
 const input = ref('')
 const listEl = ref(null)
 const inputEl = ref(null)
+const inputId = useId()
 
 const chat = useAiChat(() => props.movie.id, { onUpdate: scrollToBottom })
 const { messages, isStreaming, retry, stop } = chat
@@ -85,9 +86,9 @@ scrollToBottom()
     </ol>
 
     <form class="chat__form" @submit.prevent="send()">
-      <label for="chat-input" class="visually-hidden">Escribe tu pregunta</label>
+      <label :for="inputId" class="visually-hidden">Escribe tu pregunta</label>
       <textarea
-        id="chat-input"
+        :id="inputId"
         ref="inputEl"
         v-model="input"
         class="chat__input"

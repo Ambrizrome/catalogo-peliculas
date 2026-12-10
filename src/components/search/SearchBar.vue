@@ -1,8 +1,9 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, useId } from 'vue'
 import { Search, X } from 'lucide-vue-next'
 
 const model = defineModel({ type: String, default: '' })
+const inputId = useId()
 const emit = defineEmits(['submit'])
 
 const input = ref(null)
@@ -16,10 +17,10 @@ function clear() {
 
 <template>
   <form class="search" role="search" @submit.prevent="emit('submit', model)">
-    <label for="search-input" class="visually-hidden">Buscar película por título</label>
+    <label :for="inputId" class="visually-hidden">Buscar película por título</label>
     <Search class="search__icon" :size="20" aria-hidden="true" />
     <input
-      id="search-input"
+      :id="inputId"
       ref="input"
       v-model="model"
       class="search__input"
