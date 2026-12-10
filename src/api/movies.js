@@ -1,4 +1,5 @@
 import { tmdb } from './http'
+import { todayLocal } from '@/utils/dates'
 
 // TMDB no entrega más allá de la página 500
 const MAX_PAGES = 500
@@ -17,8 +18,6 @@ async function getPage(url, params = {}, signal) {
   const { data } = await tmdb.get(url, { params, signal })
   return toPage(data)
 }
-
-const today = () => new Date().toISOString().slice(0, 10)
 
 /* ---------- Home ---------- */
 
@@ -51,7 +50,7 @@ export function discoverMovies({ genre, sort = 'popularity.desc', page = 1, sign
 
   // Sin tope, "más recientes" muestra películas anunciadas para dentro de años
   if (sort.startsWith('primary_release_date')) {
-    params['primary_release_date.lte'] = today()
+    params['primary_release_date.lte'] = todayLocal()
     params['vote_count.gte'] = 10
   }
 
