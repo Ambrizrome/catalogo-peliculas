@@ -65,3 +65,24 @@
   border-color: var(--color-danger);
   color: var(--color-danger);
 }
+
+/* Secondary text */
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* Pill-shaped tag or link (e.g. movie genres) */
+.chip {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-round);
+  background: rgb(255 255 255 / 0.05);
+  font-size: 0.85rem;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
