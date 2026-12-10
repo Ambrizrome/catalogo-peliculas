@@ -1,25 +1,18 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { Sparkles, RotateCcw, Square, Copy } from 'lucide-vue-next'
-import { useAiStore } from '@/stores/ai'
 import { useToastStore } from '@/stores/toast'
-import { streamReview } from '@/api/ai'
+import { useAiReview } from '@/composables/useAiReview'
 import { cleanAiText } from '@/utils/formatters'
 
 const props = defineProps({
   movie: { type: Object, required: true },
 })
 
-const ai = useAiStore()
 const toast = useToastStore()
 
-const streaming = ref(false)
-const error = ref(null)
-const draft = ref('') // texto mientras llega el streaming
-let controller = null
-
-const savedReview = computed(() => ai.generatedReviews[props.movie.id] ?? '')
-const text = computed(() => cleanAiText(streaming.value ? draft.value : savedReview.value))
+const { text: rawText, streaming, error, generate, stop } = useAiReview(() => props.movie.id)
+const text = computed(() => cleanAiText(rawText.value))
 
 // "Veredicto: 4.5/5 - ..." se separa para destacarlo
 const parts = computed(() => {
@@ -29,40 +22,6 @@ const parts = computed(() => {
     : { body: text.value, verdict: '' }
 })
 
-async function generate() {
-  controller?.abort()
-  controller = new AbortController()
-  const movieId = props.movie.id
-
-  streaming.value = true
-  error.value = null
-  draft.value = ''
-
-  try {
-    const full = await streamReview(
-      { movieId },
-      {
-        signal: controller.signal,
-        onDelta: (_chunk, fullText) => {
-          draft.value = fullText
-        },
-      },
-    )
-    ai.saveGeneratedReview(movieId, full)
-  } catch (err) {
-    if (err.name === 'AbortError') return
-    if (err.kind === 'offline') ai.markOffline()
-    error.value = err.message ?? 'No se pudo generar la reseña.'
-  } finally {
-    streaming.value = false
-    controller = null
-  }
-}
-
-function stop() {
-  controller?.abort()
-}
-
 async function copy() {
   try {
     await navigator.clipboard.writeText(text.value)
@@ -71,12 +30,6 @@ async function copy() {
     toast.show('No se pudo copiar.', { type: 'error' })
   }
 }
-
-watch(() => props.movie.id, () => {
-  stop()
-  error.value = null
-})
-onBeforeUnmount(stop)
 </script>
 
 <template>

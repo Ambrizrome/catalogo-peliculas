@@ -1,24 +1,20 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { Send, Square, Trash2, MessageCircle } from 'lucide-vue-next'
 import ChatMessage from './ChatMessage.vue'
-import { useAiStore } from '@/stores/ai'
-import { streamChat } from '@/api/ai'
+import { useAiChat, MAX_QUESTION_LENGTH as MAX_LENGTH } from '@/composables/useAiChat'
 
 const props = defineProps({
   movie: { type: Object, required: true },
 })
 
-const ai = useAiStore()
 const input = ref('')
 const listEl = ref(null)
 const inputEl = ref(null)
-let controller = null
 
-const MAX_LENGTH = 500
+const chat = useAiChat(() => props.movie.id, { onUpdate: scrollToBottom })
+const { messages, isStreaming, retry, stop } = chat
 
-const messages = computed(() => ai.getMessages(props.movie.id))
-const isStreaming = computed(() => messages.value.some((m) => m.streaming))
 const canSend = computed(() => input.value.trim().length > 0 && !isStreaming.value)
 
 const suggestions = computed(() => [
@@ -28,73 +24,19 @@ const suggestions = computed(() => [
   '¿Qué destaca de su dirección y actuaciones?',
 ])
 
-/** Historial que se manda a la IA: sin errores ni respuestas vacías */
-function historyForApi() {
-  return messages.value
-    .filter((m) => !m.error && !m.streaming && m.content.trim())
-    .map(({ role, content }) => ({ role, content }))
-}
-
 function scrollToBottom() {
   nextTick(() => {
     if (listEl.value) listEl.value.scrollTop = listEl.value.scrollHeight
   })
 }
 
-async function ask(reply) {
-  controller = new AbortController()
-  const movieId = props.movie.id
-
-  try {
-    await streamChat(
-      { movieId, messages: historyForApi() },
-      {
-        signal: controller.signal,
-        onDelta: (chunk) => {
-          reply.content += chunk
-          scrollToBottom()
-        },
-      },
-    )
-  } catch (err) {
-    if (err.name === 'AbortError') {
-      if (!reply.content) ai.removeMessage(movieId, reply.id)
-      return
-    }
-    if (err.kind === 'offline') ai.markOffline()
-    reply.error = err.message ?? 'No se pudo obtener respuesta.'
-  } finally {
-    reply.streaming = false
-    controller = null
-    scrollToBottom()
-  }
-}
-
+/** Sends the typed question (or a suggestion) and empties the input */
 function send(text = input.value) {
-  const content = text.trim().slice(0, MAX_LENGTH)
-  if (!content || isStreaming.value) return
-
-  ai.addMessage(props.movie.id, { role: 'user', content })
-  const reply = ai.addMessage(props.movie.id, { role: 'assistant', content: '', streaming: true })
-  input.value = ''
-  scrollToBottom()
-  ask(reply)
-}
-
-/** Reintenta la última respuesta fallida */
-function retry(message) {
-  ai.removeMessage(props.movie.id, message.id)
-  const reply = ai.addMessage(props.movie.id, { role: 'assistant', content: '', streaming: true })
-  ask(reply)
-}
-
-function stop() {
-  controller?.abort()
+  if (chat.send(text)) input.value = ''
 }
 
 function clear() {
-  stop()
-  ai.clearConversation(props.movie.id)
+  chat.clear()
   inputEl.value?.focus()
 }
 
@@ -105,13 +47,6 @@ function onKeydown(event) {
     send()
   }
 }
-
-// Al cambiar de película o salir del detalle se detiene la respuesta en curso
-watch(() => props.movie.id, () => {
-  stop()
-  scrollToBottom()
-})
-onBeforeUnmount(stop)
 
 scrollToBottom()
 </script>
