@@ -6,15 +6,13 @@ import axios from 'axios'
  *
  * @param {(signal: AbortSignal) => Promise<any>} fn  Recibe un AbortSignal para cancelar la petición.
  * @param {object}   [options]
- * @param {boolean}  [options.immediate=true]  Ejecutar al crear el composable.
- * @param {any}      [options.initialData=null]
  * @param {Function|import('vue').Ref} [options.watch]  Fuente reactiva; al cambiar, se vuelve a ejecutar.
  *
  * @example
  * const { data, loading, error, retry } = useAsync((signal) => getPopular({ signal }))
  */
-export function useAsync(fn, { immediate = true, initialData = null, watch: source } = {}) {
-  const data = shallowRef(initialData)
+export function useAsync(fn, { watch: source } = {}) {
+  const data = shallowRef(null)
   const error = ref(null)
   /** Código HTTP del último error (p. ej. 404), o null */
   const errorStatus = ref(null)
@@ -44,8 +42,9 @@ export function useAsync(fn, { immediate = true, initialData = null, watch: sour
     }
   }
 
-  if (source) watch(source, run, { immediate })
-  else if (immediate) run()
+  // Always runs once on creation; with a source it also re-runs whenever the source changes
+  if (source) watch(source, run, { immediate: true })
+  else run()
 
   onScopeDispose(() => controller?.abort())
 

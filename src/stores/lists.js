@@ -77,7 +77,6 @@ export const useListsStore = defineStore('lists', () => {
     toWatch,
     watched,
     toWatchCount: computed(() => toWatch.value.length),
-    watchedCount: computed(() => watched.value.length),
     statusOf,
     add,
     remove,

@@ -3,13 +3,12 @@ import { LoaderCircle } from 'lucide-vue-next'
 
 defineProps({
   label: { type: String, default: 'Cargando…' },
-  size: { type: Number, default: 28 },
 })
 </script>
 
 <template>
   <div class="spinner" role="status">
-    <LoaderCircle class="spinner__icon" :size="size" aria-hidden="true" />
+    <LoaderCircle class="spinner__icon" :size="28" aria-hidden="true" />
     <span class="visually-hidden">{{ label }}</span>
   </div>
 </template>

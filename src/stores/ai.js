@@ -69,7 +69,6 @@ export const useAiStore = defineStore('ai', () => {
     status,
     checkStatus,
     markOffline,
-    conversations,
     getMessages,
     addMessage,
     removeMessage,

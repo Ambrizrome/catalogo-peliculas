@@ -47,6 +47,4 @@ export function useInfiniteScroll(target, onLoadMore, { canLoad = true, rootMarg
   )
 
   onBeforeUnmount(() => observer?.disconnect())
-
-  return { isVisible }
 }
