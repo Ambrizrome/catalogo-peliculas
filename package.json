@@ -1,0 +1,30 @@
+{
+  "name": "catalogo_peliculas",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n web,ia -c cyan,magenta \"vite\" \"node scripts/run-ai.mjs\"",
+    "dev:web": "vite",
+    "dev:ai": "node scripts/run-ai.mjs",
+    "setup:ai": "node scripts/setup-ai.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "axios": "^1.22.0",
+    "lucide-vue-next": "^1.0.0",
+    "modern-normalize": "^3.0.1",
+    "open-props": "^1.7.23",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "concurrently": "^10.1.0",
+    "vite": "^8.4.0"
+  }
+}

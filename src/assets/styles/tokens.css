@@ -1,0 +1,45 @@
+/*
+ * Tokens de diseño propios.
+ * Los componentes SOLO usan estas variables; para cambiar el tema se edita este archivo.
+ * Se apoyan en Open Props (--size-*, --radius-*, --shadow-*, --ease-*).
+ */
+:root {
+  /* Colores */
+  --color-bg: #0b0d12;
+  --color-surface: #151922;
+  --color-surface-2: #1e2430;
+  --color-border: #2a3140;
+  --color-text: #e8eaf0;
+  --color-text-muted: #9aa3b5;
+  --color-accent: #f5c518;
+  --color-accent-contrast: #111;
+  --color-danger: #ff6b6b;
+  --color-success: #4cd17a;
+
+  /* Tipografía */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bebas Neue', 'Inter', sans-serif;
+
+  /* Espaciado y layout */
+  --space-xs: var(--size-1);
+  --space-sm: var(--size-2);
+  --space-md: var(--size-3);
+  --space-lg: var(--size-5);
+  --space-xl: var(--size-7);
+  --container-max: 1280px;
+  --header-height: 64px;
+
+  /* Tarjetas */
+  --radius-card: var(--radius-3);
+  --shadow-card: var(--shadow-3);
+  --card-min-width: 150px;
+
+  /* Animación */
+  --transition-fast: 150ms var(--ease-out-3);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --card-min-width: 180px;
+  }
+}

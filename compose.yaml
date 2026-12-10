@@ -1,0 +1,10 @@
+# Servidor de IA (FastAPI + DeepSeek). Encender:  docker compose up -d --build
+#                                       Apagar:    docker compose down
+services:
+  ai:
+    build: ./server
+    image: catalogo-ia
+    container_name: catalogo-ia
+    env_file: server/.env
+    ports:
+      - "8000:8000"
