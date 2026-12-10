@@ -120,9 +120,11 @@ export function useMovieSearch(filters) {
     emptyStreak.value = 0
   }
 
-  // Al cambiar texto, género u orden se empieza desde la página 1
+  // Restart from page 1 when the query, genre or sort changes.
+  // Multi-source watch: each primitive field is compared on its own, so a new
+  // filters object with the same values does not trigger a reload.
   watch(
-    () => JSON.stringify(filters.value),
+    [() => filters.value.query, () => filters.value.genre, () => filters.value.sort],
     () => {
       reset()
       loadMore()
