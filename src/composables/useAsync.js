@@ -38,7 +38,7 @@ export function useAsync(fn, { immediate = true, initialData = null, watch: sour
       if (axios.isCancel(err) || err?.name === 'AbortError') return
       error.value = err?.userMessage ?? 'Ocurrió un error inesperado.'
       errorStatus.value = err?.response?.status ?? null
-      console.error(err)
+      if (import.meta.env.DEV) console.error(err)
     } finally {
       if (controller === current) loading.value = false
     }
