@@ -1,11 +1,10 @@
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { SearchX } from 'lucide-vue-next'
-import { useDebouncedRef } from '@/composables/useDebounce'
+import { useSearchFilters } from '@/composables/useSearchFilters'
 import { useInfiniteScroll } from '@/composables/useInfiniteScroll'
 import { useMovieSearch } from '@/composables/useMovieSearch'
-import { SORT_OPTIONS } from '@/utils/constants'
 import SearchBar from '@/components/search/SearchBar.vue'
 import FilterBar from '@/components/search/FilterBar.vue'
 import MovieGrid from '@/components/movie/MovieGrid.vue'
@@ -14,74 +13,10 @@ import EmptyState from '@/components/common/EmptyState.vue'
 import ScrollTopButton from '@/components/common/ScrollTopButton.vue'
 import ListActions from '@/components/movie/ListActions.vue'
 
-const route = useRoute()
-const router = useRouter()
+// Filters live in the URL (?q=&genre=&sort=); see useSearchFilters
+const { filters, searchText, genre, sort, submitSearch, clearAll } = useSearchFilters(useRoute(), useRouter())
 
-const VALID_SORTS = SORT_OPTIONS.map((o) => o.value)
-
-/*
- * La URL es la única fuente de verdad: /search?q=batman&genre=28&sort=vote_average.desc
- * Así se puede compartir el enlace y el botón "atrás" restaura la búsqueda.
- */
-let lastFilters = null
-const filters = computed(() => {
-  // Con <KeepAlive> esta vista sigue viva en otras rutas: ahí no debe reaccionar
-  if (route.name !== 'search' && lastFilters) return lastFilters
-  lastFilters = {
-    query: String(route.query.q ?? '').trim(),
-    genre: Number(route.query.genre) || null,
-    sort: VALID_SORTS.includes(route.query.sort) ? route.query.sort : '',
-  }
-  return lastFilters
-})
-
-function updateQuery(patch) {
-  // Una búsqueda pendiente (debounce) no debe sacarte del detalle si ya navegaste
-  if (route.name !== 'search') return
-  const query = { ...route.query, ...patch }
-  for (const key of Object.keys(query)) {
-    if (query[key] === '' || query[key] == null) delete query[key]
-  }
-  router.replace({ name: 'search', query })
-}
-
-/* ---------- Texto de búsqueda (con espera al teclear) ---------- */
-
-const searchText = ref(filters.value.query)
-const debouncedText = useDebouncedRef(searchText, 400)
-
-watch(debouncedText, (text) => updateQuery({ q: text.trim() }))
-
-// Si la URL cambia desde fuera (atrás/adelante), se actualiza el input
-watch(
-  () => filters.value.query,
-  (q) => {
-    if (q !== searchText.value.trim()) searchText.value = q
-  },
-)
-
-function onSubmit(text) {
-  updateQuery({ q: text.trim() })
-}
-
-/* ---------- Filtros ---------- */
-
-const genre = computed({
-  get: () => filters.value.genre,
-  set: (value) => updateQuery({ genre: value }),
-})
-
-const sort = computed({
-  get: () => filters.value.sort,
-  set: (value) => updateQuery({ sort: value }),
-})
-
-function clearAll() {
-  searchText.value = ''
-  router.replace({ name: 'search' })
-}
-
-/* ---------- Resultados + scroll infinito ---------- */
+/* ---------- Results + infinite scroll ---------- */
 
 const {
   movies,
@@ -130,7 +65,7 @@ const emptyMessage = computed(() => {
   <section class="container search-page">
     <header class="search-page__header">
       <h1>{{ title }}</h1>
-      <SearchBar v-model="searchText" @submit="onSubmit" />
+      <SearchBar v-model="searchText" @submit="submitSearch" />
       <FilterBar v-model:genre="genre" v-model:sort="sort" :has-query="!!filters.query" />
       <p class="search-page__summary" aria-live="polite">{{ summary }}</p>
     </header>
