@@ -65,6 +65,10 @@ export const useAiStore = defineStore('ai', () => {
 
   const generatedReviews = ref({})
 
+  function saveGeneratedReview(movieId, text) {
+    generatedReviews.value[movieId] = text
+  }
+
   return {
     status,
     checkStatus,
@@ -74,5 +78,6 @@ export const useAiStore = defineStore('ai', () => {
     removeMessage,
     clearConversation,
     generatedReviews,
+    saveGeneratedReview,
   }
 })

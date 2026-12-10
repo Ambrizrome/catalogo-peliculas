@@ -48,7 +48,7 @@ async function generate() {
         },
       },
     )
-    ai.generatedReviews[movieId] = full
+    ai.saveGeneratedReview(movieId, full)
   } catch (err) {
     if (err.name === 'AbortError') return
     if (err.kind === 'offline') ai.markOffline()
