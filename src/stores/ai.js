@@ -3,10 +3,10 @@ import { ref } from 'vue'
 import { checkHealth } from '@/api/ai'
 
 /*
- * Estado del asistente de IA:
- * - si el servidor está disponible (el contenedor puede estar apagado);
- * - conversaciones y reseñas generadas por película, en memoria durante la sesión
- *   (si sales del detalle y vuelves, siguen ahí; al recargar la página se borran).
+ * AI assistant state:
+ * - whether the AI server is available (it is not running unless started with `npm run dev`);
+ * - conversations and generated reviews per movie, kept in memory for the session
+ *   (they survive leaving and returning to the detail page; a page reload clears them).
  */
 export const useAiStore = defineStore('ai', () => {
   /** 'unknown' | 'checking' | 'online' | 'offline' | 'unconfigured' */

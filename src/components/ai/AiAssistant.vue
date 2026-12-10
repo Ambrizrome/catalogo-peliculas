@@ -8,8 +8,8 @@ import AiReviewGenerator from './AiReviewGenerator.vue'
 import ChatPanel from './ChatPanel.vue'
 
 /*
- * Sección "Asistente IA" del detalle. Antes de mostrar el chat y la reseña
- * comprueba si el servidor de IA (contenedor) está encendido.
+ * "Asistente IA" section of the detail page. Before showing the chat and the review
+ * it checks whether the AI server (started with `npm run dev`) is running.
  */
 defineProps({
   movie: { type: Object, required: true },
@@ -42,7 +42,7 @@ onMounted(() => ai.checkStatus())
         <p class="assistant__offline-msg">
           {{
             status === 'offline'
-              ? 'El servidor de IA está apagado. Enciende el contenedor e intenta de nuevo.'
+              ? 'El servidor de IA está apagado. Inícialo con npm run dev e intenta de nuevo.'
               : 'Falta la API key de DeepSeek en server/.env.'
           }}
         </p>

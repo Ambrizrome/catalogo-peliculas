@@ -45,7 +45,6 @@ const rating = computed(() => formatRating(props.movie.vote_average))
     </RouterLink>
     <p class="card__year">{{ date }}</p>
 
-    <!-- Fase 6: botones de "Por ver" / "Vista" -->
     <slot name="actions" />
   </article>
 </template>
