@@ -6,8 +6,7 @@ import { Bookmark, CircleCheck, MessageSquareText, Trash2 } from 'lucide-vue-nex
 import { useListsStore } from '@/stores/lists'
 import { useReviewsStore } from '@/stores/reviews'
 import { useToastStore } from '@/stores/toast'
-import MovieGrid from '@/components/movie/MovieGrid.vue'
-import ListActions from '@/components/movie/ListActions.vue'
+import MovieListPanel from '@/components/movie/MovieListPanel.vue'
 import ReviewCard from '@/components/review/ReviewCard.vue'
 import StarRating from '@/components/common/StarRating.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
@@ -91,19 +90,16 @@ function deleteReview(review) {
       aria-labelledby="tab-to-watch"
       class="panel"
     >
-      <EmptyState
-        v-if="!toWatch.length"
+      <MovieListPanel
+        :movies="toWatch"
         :icon="Bookmark"
-        title="Tu lista “Por ver” está vacía"
-        message="Guarda películas con el botón de marcador para verlas después."
+        empty-title="Tu lista “Por ver” está vacía"
+        empty-message="Guarda películas con el botón de marcador para verlas después."
       >
-        <RouterLink :to="{ name: 'search' }" class="btn btn--primary">Explorar películas</RouterLink>
-      </EmptyState>
-      <MovieGrid v-else :movies="toWatch">
-        <template #actions="{ movie }">
-          <ListActions :movie="movie" compact />
+        <template #empty-action>
+          <RouterLink :to="{ name: 'search' }" class="btn btn--primary">Explorar películas</RouterLink>
         </template>
-      </MovieGrid>
+      </MovieListPanel>
     </div>
 
     <!-- Vistas -->
@@ -114,16 +110,16 @@ function deleteReview(review) {
       aria-labelledby="tab-watched"
       class="panel"
     >
-      <EmptyState
-        v-if="!watched.length"
+      <MovieListPanel
+        :movies="watched"
         :icon="CircleCheck"
-        title="Aún no has marcado películas como vistas"
-        message="Cuando veas una película, márcala con el botón del ojo o escribe tu reseña."
+        empty-title="Aún no has marcado películas como vistas"
+        empty-message="Cuando veas una película, márcala con el botón del ojo o escribe tu reseña."
       >
-        <RouterLink :to="{ name: 'home' }" class="btn btn--primary">Ir al inicio</RouterLink>
-      </EmptyState>
-      <MovieGrid v-else :movies="watched">
-        <template #actions="{ movie }">
+        <template #empty-action>
+          <RouterLink :to="{ name: 'home' }" class="btn btn--primary">Ir al inicio</RouterLink>
+        </template>
+        <template #card-extra="{ movie }">
           <StarRating
             v-if="ratingOf(movie.id)"
             class="my-lists__rating"
@@ -131,9 +127,8 @@ function deleteReview(review) {
             readonly
             :size="14"
           />
-          <ListActions :movie="movie" compact />
         </template>
-      </MovieGrid>
+      </MovieListPanel>
     </div>
 
     <!-- Reseñas -->
