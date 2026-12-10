@@ -27,8 +27,18 @@ export const getPopular = ({ page = 1, signal } = {}) =>
 export const getTopRated = ({ page = 1, signal } = {}) =>
   getPage('/movie/top_rated', { page }, signal)
 
-export const getUpcoming = ({ page = 1, signal } = {}) =>
-  getPage('/movie/upcoming', { page }, signal)
+/**
+ * Upcoming releases sorted by date. /movie/upcoming sometimes includes movies released
+ * days ago: those are dropped (unless that would leave the list empty).
+ */
+export async function getUpcoming({ page = 1, signal } = {}) {
+  const result = await getPage('/movie/upcoming', { page }, signal)
+  const today = todayLocal()
+  const future = result.results
+    .filter((m) => m.release_date && m.release_date >= today)
+    .sort((a, b) => a.release_date.localeCompare(b.release_date))
+  return { ...result, results: future.length ? future : result.results }
+}
 
 /* ---------- Búsqueda y filtros ---------- */
 

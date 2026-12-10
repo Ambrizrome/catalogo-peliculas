@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 import { loadJSON, saveJSON, onStorageChange, toMovieSnapshot } from '@/utils/storage'
+import { useListsStore } from './lists'
 
 const STORAGE_KEY = 'cinecatalogo:reviews:v1'
 export const MAX_COMMENT_LENGTH = 1000
@@ -44,6 +45,23 @@ export const useReviewsStore = defineStore('reviews', () => {
     }
   }
 
+  /**
+   * Saves the review and, since reviewing a movie means you have seen it,
+   * moves it to the "Vistas" list if it is not there yet.
+   * @returns {{ isNew: boolean, markedWatched: boolean }}
+   */
+  function submitReview(movie, { rating, comment }) {
+    const lists = useListsStore()
+    const isNew = !reviews.value[movie.id]
+
+    saveReview(movie, { rating, comment })
+
+    const markedWatched = lists.statusOf(movie.id) !== 'watched'
+    if (markedWatched) lists.add(movie, 'watched')
+
+    return { isNew, markedWatched }
+  }
+
   function removeReview(movieId) {
     const { [movieId]: _removed, ...rest } = reviews.value
     reviews.value = rest
@@ -55,6 +73,7 @@ export const useReviewsStore = defineStore('reviews', () => {
     count: computed(() => allReviews.value.length),
     getReview,
     saveReview,
+    submitReview,
     removeReview,
   }
 })

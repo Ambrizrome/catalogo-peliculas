@@ -4,7 +4,6 @@ import { Pencil, Trash2 } from 'lucide-vue-next'
 import StarRating from '@/components/common/StarRating.vue'
 import ReviewCard from './ReviewCard.vue'
 import { useReviewsStore, MAX_COMMENT_LENGTH } from '@/stores/reviews'
-import { useListsStore } from '@/stores/lists'
 import { useToastStore } from '@/stores/toast'
 
 /*
@@ -17,7 +16,6 @@ const props = defineProps({
 })
 
 const reviews = useReviewsStore()
-const lists = useListsStore()
 const toast = useToastStore()
 
 const ids = { heading: useId(), comment: useId(), error: useId() }
@@ -50,12 +48,13 @@ function save() {
     return
   }
 
-  const isNew = !existing.value
-  reviews.saveReview(props.movie, { rating: rating.value, comment: comment.value })
+  // The store also moves the movie to "Vistas" (reviewing it means you saw it)
+  const { isNew, markedWatched } = reviews.submitReview(props.movie, {
+    rating: rating.value,
+    comment: comment.value,
+  })
 
-  // Si la reseñas, es que ya la viste: se marca como vista
-  if (lists.statusOf(props.movie.id) !== 'watched') {
-    lists.add(props.movie, 'watched')
+  if (markedWatched) {
     toast.show('Reseña guardada. También la marcamos como Vista.')
   } else {
     toast.show(isNew ? 'Reseña guardada.' : 'Reseña actualizada.')

@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { useAsync } from '@/composables/useAsync'
 import { getPopular, getTopRated, getUpcoming } from '@/api/movies'
-import { todayLocal } from '@/utils/dates'
 import HomeHero from '@/components/movie/HomeHero.vue'
 import MovieRow from '@/components/movie/MovieRow.vue'
 
@@ -13,16 +12,6 @@ const upcoming = useAsync((signal) => getUpcoming({ signal }))
 
 // La destacada es la primera popular que tenga imagen de fondo
 const featured = computed(() => popular.data.value?.results.find((m) => m.backdrop_path) ?? null)
-
-// /movie/upcoming a veces incluye estrenos de días pasados: se quitan y se ordenan por fecha
-const upcomingMovies = computed(() => {
-  const results = upcoming.data.value?.results ?? []
-  const today = todayLocal()
-  const future = results
-    .filter((m) => m.release_date && m.release_date >= today)
-    .sort((a, b) => a.release_date.localeCompare(b.release_date))
-  return future.length ? future : results
-})
 </script>
 
 <template>
@@ -49,7 +38,7 @@ const upcomingMovies = computed(() => {
 
     <MovieRow
       title="Próximos estrenos"
-      :movies="upcomingMovies"
+      :movies="upcoming.data.value?.results ?? []"
       :loading="upcoming.loading.value"
       :error="upcoming.error.value"
       date-format="full"
