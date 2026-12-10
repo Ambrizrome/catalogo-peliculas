@@ -147,6 +147,7 @@ const emptyMessage = computed(() => {
     </EmptyState>
 
     <template v-else>
+      <h2 class="visually-hidden">Resultados</h2>
       <MovieGrid :movies="movies" :loading="loading" :skeleton-count="isFirstLoad ? 12 : 6">
         <template #actions="{ movie }">
           <ListActions :movie="movie" compact />

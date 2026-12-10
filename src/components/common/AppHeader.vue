@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { Clapperboard, Home, Search, Bookmark, Menu, X } from 'lucide-vue-next'
 import { APP_NAME } from '@/utils/constants'
@@ -20,10 +20,34 @@ const route = useRoute()
 watch(() => route.fullPath, () => {
   isOpen.value = false
 })
+
+/* Menú móvil: Escape o un clic fuera lo cierran (Escape devuelve el foco al botón) */
+const headerRef = ref(null)
+const toggleRef = ref(null)
+
+function onKeydown(e) {
+  if (e.key === 'Escape' && isOpen.value) {
+    isOpen.value = false
+    toggleRef.value?.focus()
+  }
+}
+
+function onPointerDown(e) {
+  if (isOpen.value && !headerRef.value?.contains(e.target)) isOpen.value = false
+}
+
+onMounted(() => {
+  document.addEventListener('keydown', onKeydown)
+  document.addEventListener('pointerdown', onPointerDown)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKeydown)
+  document.removeEventListener('pointerdown', onPointerDown)
+})
 </script>
 
 <template>
-  <header class="header">
+  <header ref="headerRef" class="header">
     <div class="container header__inner">
       <RouterLink :to="{ name: 'home' }" class="brand">
         <Clapperboard :size="26" aria-hidden="true" />
@@ -31,14 +55,16 @@ watch(() => route.fullPath, () => {
       </RouterLink>
 
       <button
+        ref="toggleRef"
+        type="button"
         class="menu-toggle"
         :aria-expanded="isOpen"
         aria-controls="main-nav"
         :aria-label="isOpen ? 'Cerrar menú' : 'Abrir menú'"
         @click="isOpen = !isOpen"
       >
-        <X v-if="isOpen" :size="24" />
-        <Menu v-else :size="24" />
+        <X v-if="isOpen" :size="24" aria-hidden="true" />
+        <Menu v-else :size="24" aria-hidden="true" />
       </button>
 
       <nav id="main-nav" class="nav" :class="{ 'nav--open': isOpen }" aria-label="Principal">

@@ -340,6 +340,8 @@ watch(movie, (m) => {
 
 .detail__body {
   display: grid;
+  /* minmax(0, 1fr): sin esto los carruseles (reparto, similares) ensanchan la columna y desbordan en móvil */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-xl);
   padding-block: var(--space-lg);
 }

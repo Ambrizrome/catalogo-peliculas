@@ -189,6 +189,7 @@ function remove() {
 
 .my-review__textarea:focus {
   outline: none;
+  box-shadow: 0 0 0 3px rgb(245 197 24 / 0.25);
   border-color: var(--color-accent);
 }
 

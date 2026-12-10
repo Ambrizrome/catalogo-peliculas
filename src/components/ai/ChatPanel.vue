@@ -175,7 +175,8 @@ scrollToBottom()
 .chat {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  height: 520px;
+  /* En móvil no pasa de ~70% de la pantalla para que el campo de texto siga a la vista */
+  height: min(520px, 70svh);
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -274,6 +275,7 @@ scrollToBottom()
 
 .chat__input:focus {
   outline: none;
+  box-shadow: 0 0 0 3px rgb(245 197 24 / 0.25);
   border-color: var(--color-accent);
 }
 

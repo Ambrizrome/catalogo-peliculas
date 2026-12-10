@@ -194,6 +194,20 @@ function deleteReview(review) {
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
+/* Móvil: las tres pestañas caben sin desplazamiento ocultando el ícono */
+@media (max-width: 479px) {
+  .tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding-inline: var(--space-xs);
+  }
+
+  .tab > svg {
+    display: none;
+  }
+}
+
 .tab:hover {
   color: var(--color-text);
 }

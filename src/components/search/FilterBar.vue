@@ -39,7 +39,7 @@ const sortValue = computed({
         class="filters__select"
         :disabled="genresLoading && !genres.length"
       >
-        <option :value="null">Todos los géneros</option>
+        <option :value="null">Todos</option>
         <option v-for="g in genres" :key="g.id" :value="g.id">{{ g.name }}</option>
       </select>
     </div>
@@ -91,6 +91,7 @@ const sortValue = computed({
 
 .filters__select:focus {
   outline: none;
+  box-shadow: 0 0 0 3px rgb(245 197 24 / 0.25);
   border-color: var(--color-accent);
 }
 </style>
