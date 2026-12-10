@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useAsync } from '@/composables/useAsync'
-import { getMovieDetail } from '@/api/movies'
+import { getMovieDetail } from '@/services/movies'
 import { formatYear } from '@/utils/formatters'
 import { pickTrailer } from '@/utils/videos'
 import { APP_NAME } from '@/utils/constants'

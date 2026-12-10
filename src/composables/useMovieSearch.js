@@ -1,6 +1,6 @@
 import { ref, shallowRef, computed, watch, onScopeDispose } from 'vue'
 import axios from 'axios'
-import { searchMovies, discoverMovies } from '@/api/movies'
+import { searchMovies, discoverMovies } from '@/services/movies'
 
 // Si 3 páginas seguidas no aportan resultados visibles (p. ej. un filtro de género muy
 // restrictivo sobre una búsqueda), se pausa la carga automática y se ofrece un botón.

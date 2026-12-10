@@ -1,6 +1,6 @@
 import { computed, watch, toValue, onScopeDispose } from 'vue'
 import { useAiStore } from '@/stores/ai'
-import { streamChat } from '@/api/ai'
+import { streamChat } from '@/services/ai'
 
 /** Longest question accepted by the chat (the input uses it as maxlength too). */
 export const MAX_QUESTION_LENGTH = 500

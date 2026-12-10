@@ -129,7 +129,7 @@ Si usas Docker, inicia el sitio con `npm run dev:web` para no ocupar dos veces e
 
 ```
 src/
-├── api/          # Cliente de TMDB (axios) y del servidor de IA (streaming)
+├── services/     # Cliente de TMDB (axios) y del servidor de IA (streaming)
 ├── assets/styles # tokens.css (tema), base.css, utilities.css
 ├── components/
 │   ├── common/   # Header, footer, estrellas, skeletons, estados de error/vacío, avisos

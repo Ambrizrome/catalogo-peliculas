@@ -1,6 +1,6 @@
 import { ref, computed, watch, toValue, onScopeDispose } from 'vue'
 import { useAiStore } from '@/stores/ai'
-import { streamReview } from '@/api/ai'
+import { streamReview } from '@/services/ai'
 
 /**
  * Spoiler-free AI review of a movie, streamed from the AI server.

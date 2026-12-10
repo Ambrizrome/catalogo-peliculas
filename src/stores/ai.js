@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { checkHealth } from '@/api/ai'
+import { checkHealth } from '@/services/ai'
 
 /*
  * AI assistant state:

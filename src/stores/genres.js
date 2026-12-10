@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { getGenres } from '@/api/movies'
+import { getGenres } from '@/services/movies'
 
 /** Géneros de TMDB: se piden una sola vez y se comparten en toda la app. */
 export const useGenresStore = defineStore('genres', () => {

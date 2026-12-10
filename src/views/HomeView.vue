@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useAsync } from '@/composables/useAsync'
-import { getPopular, getTopRated, getUpcoming } from '@/api/movies'
+import { getPopular, getTopRated, getUpcoming } from '@/services/movies'
 import HomeHero from '@/components/movie/HomeHero.vue'
 import MovieRow from '@/components/movie/MovieRow.vue'
 
