@@ -27,6 +27,8 @@ Proyecto de Frontend II · CESUN.
 - **ESLint** (flat config para Vue 3)
 - **IA (extra):** servidor Python con FastAPI y DeepSeek, para que la API key nunca llegue al navegador
 
+![Demostración de CineCatálogo](docs/demo.gif)
+
 ## Arquitectura
 
 ```
