@@ -17,8 +17,7 @@ Proyecto de Frontend II · CESUN.
 - skeletons de carga;
 - estados de error con "Reintentar" y estados vacíos;
 - avisos (toasts);
-- diseño responsive (de 390 a 1440 px);
-- accesibilidad: teclado, `aria-*` y contraste AA.
+- diseño responsive (de 390 a 1440 px).
 
 ## Tecnologías
 
